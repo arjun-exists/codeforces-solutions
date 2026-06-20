@@ -1,0 +1,138 @@
+---
+# clang-format configuration
+# Style: Attach braces (same line), 4-space indent, else on new line after closing brace
+Language: Cpp
+BasedOnStyle: LLVM
+
+# --- Indentation ---
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+IndentCaseBlocks: false
+IndentPPDirectives: BeforeHash
+NamespaceIndentation: None
+
+# --- Braces ---
+# Attach: opening brace stays on same line as statement
+BreakBeforeBraces: Attach
+
+# else/catch/finally on new line after the closing brace of the previous block
+# (only takes effect when BreakBeforeBraces is Custom or using AfterControlStatement)
+# With Attach style, these are the per-token overrides:
+BraceWrapping:
+  AfterClass: false
+  AfterControlStatement: Never    # { stays on same line as if/for/while
+  AfterEnum: false
+  AfterFunction: false
+  AfterNamespace: false
+  AfterStruct: false
+  AfterUnion: false
+  AfterExternBlock: false
+  BeforeCatch: true               # } \n catch — catch on new line
+  BeforeElse: true                # } \n else — else on new line after closing brace
+  BeforeLambdaBody: false
+  BeforeWhile: false              # do { } while — while stays attached
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+# --- Line Length ---
+ColumnLimit: 100
+
+# --- Spaces ---
+SpaceBeforeParens: ControlStatements    # if (...), for (...) — space before paren
+SpaceAfterCStyleCast: false
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceInEmptyParentheses: false
+SpaceInEmptyBlock: false
+SpacesBeforeTrailingComments: 2
+SpacesInAngles: Never
+SpacesInCStyleCastParentheses: false
+SpacesInContainerLiterals: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpaceAfterLogicalNot: false
+SpaceAfterTemplateKeyword: false
+SpaceBeforeCpp11BracedList: false
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+
+# --- Alignment ---
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignConsecutiveMacros: AcrossEmptyLines
+AlignEscapedNewlines: Right
+AlignOperands: Align
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 1
+
+# --- Line Breaking ---
+AllowShortBlocksOnASingleLine: Empty        # only {} on one line, not { stmt }
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline    # allow short inline class methods on one line
+AllowShortIfStatementsOnASingleLine: Never  # always expand if bodies
+AllowShortLambdasOnASingleLine: Inline
+AllowShortLoopsOnASingleLine: false
+
+# Break long function signatures
+AlwaysBreakAfterReturnType: None
+AlwaysBreakBeforeMultilineStrings: false
+AlwaysBreakTemplateDeclarations: Yes
+
+BinPackArguments: false       # each arg on its own line when they don't fit
+BinPackParameters: false
+
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: true
+BreakConstructorInitializers: BeforeColon
+BreakInheritanceList: BeforeColon
+BreakStringLiterals: true
+
+# --- Includes ---
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  # 1. The matching header for this .cpp file
+  - Regex: '^".*\.h"'
+    Priority: 1
+  # 2. Project headers
+  - Regex: '^"'
+    Priority: 2
+  # 3. System/third-party angle-bracket headers
+  - Regex: '^<'
+    Priority: 3
+
+# --- Pointer / Reference style ---
+DerivePointerAlignment: false
+PointerAlignment: Left          # int* p, not int *p
+
+# --- Constructor initializers ---
+PackConstructorInitializers: CurrentLine
+
+# --- Penalties (tune line-break decisions) ---
+PenaltyBreakAssignment: 150
+PenaltyBreakBeforeFirstCallParameter: 30
+PenaltyBreakComment: 300
+PenaltyBreakFirstLessLess: 120
+PenaltyBreakString: 1000
+PenaltyBreakTemplateDeclaration: 10
+PenaltyExcessCharacter: 1000000
+PenaltyReturnTypeOnItsOwnLine: 200
+
+# --- Misc ---
+CompactNamespaces: false
+EmptyLineAfterAccessModifier: Never
+EmptyLineBeforeAccessModifier: LogicalBlock
+FixNamespaceComments: true        # adds // namespace Foo after closing brace
+ReflowComments: true
+RemoveBracesLLVM: false           # don't strip braces from single-statement blocks
+SeparateDefinitionBlocks: Leave
+ShortNamespaceLines: 1
+Standard: c++17
+...
